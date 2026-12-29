@@ -2594,7 +2594,9 @@ void output_data_csv(const uca_org_t & fin_res, string fn)
       file << "Precharge energy (nJ), ";
       file << "Row Cycle time (ns), ";
       file << "Transfer Latency (ns), ";
-      file << "Bus Frequency (MHz)";
+      file << "Bus Frequency (MHz), ";
+      file << "Horizontal center stripe delay (ns), ";
+      file << "Horizontal bank bus delay (ns)";
 
 //      file << "Resistance per unit micron (ohm-micron), ";
 //      file << "Capacitance per unit micron (fF per micron), ";
@@ -2718,7 +2720,9 @@ void output_data_csv(const uca_org_t & fin_res, string fn)
     file << fin_res.data_array2->precharge_energy * 1e9 << ", ";
     file << fin_res.data_array2->t_RC * 1e9 << ", ";
     file << fin_res.data_array2->delay_TSV_tot * 1e9 << ", ";
-    file << g_ip->bus_freq;
+    file << g_ip->bus_freq << ", ";
+    file << fin_res.data_array2->delay_hor_center_stripe * 1e9 << ", ";
+    file << fin_res.data_array2->delay_hor_bank_bus * 1e9;
 //    file << g_tp.wire_inside_mat.R_per_um << ", ";
 //    file << g_tp.wire_inside_mat.C_per_um / 1e-15 << ", ";
 //    file << g_tp.unit_len_wire_del / 1e-12 << ", ";

@@ -104,6 +104,8 @@ class UCA : public Component
     double activate_power, read_power, write_power;
 
 	double delay_TSV_tot, area_TSV_tot, dyn_pow_TSV_tot, dyn_pow_TSV_per_access;
+	// Worst-case horizontal wire delays of the row address path (die centre -> farthest bank)
+	double delay_hor_center_stripe, delay_hor_bank_bus;
 	unsigned int num_TSV_tot;
 	unsigned int comm_bits, row_add_bits, col_add_bits, data_bits;
 	double area_lwl_drv, area_row_predec_dec, area_col_predec_dec,

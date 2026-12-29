@@ -893,6 +893,7 @@ class mem_array
   double activate_power, read_power, write_power, peak_read_power;
   int num_row_subarray, num_col_subarray;
   double delay_TSV_tot, area_TSV_tot, dyn_pow_TSV_tot, dyn_pow_TSV_per_access;
+  double delay_hor_center_stripe, delay_hor_bank_bus;
   unsigned int num_TSV_tot;
   double area_lwl_drv, area_row_predec_dec, area_col_predec_dec,
   area_subarray, area_bus, area_address_bus, area_data_bus, area_data_drv, area_IOSA, area_sense_amp;

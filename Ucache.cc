@@ -546,6 +546,8 @@ bool calculate_time(
 
 
     	ptr_array->delay_TSV_tot = uca->delay_TSV_tot;
+    	ptr_array->delay_hor_center_stripe = uca->delay_hor_center_stripe;
+    	ptr_array->delay_hor_bank_bus = uca->delay_hor_bank_bus;
     	ptr_array->area_TSV_tot = uca->area_TSV_tot;
     	ptr_array->dyn_pow_TSV_tot = uca->dyn_pow_TSV_tot;
     	ptr_array->dyn_pow_TSV_per_access = uca->dyn_pow_TSV_per_access;

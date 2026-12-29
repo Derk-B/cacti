@@ -40,7 +40,8 @@
 
 
 UCA::UCA(const DynamicParameter & dyn_p)
- :dp(dyn_p), bank(dp), nbanks(g_ip->nbanks), refresh_power(0)
+ :dp(dyn_p), bank(dp), nbanks(g_ip->nbanks), refresh_power(0),
+ delay_hor_center_stripe(0), delay_hor_bank_bus(0)
 {
   int num_banks_ver_dir = 1 << ((bank.area.h > bank.area.w) ? _log2(nbanks)/2 : (_log2(nbanks) - _log2(nbanks)/2));
   int num_banks_hor_dir = nbanks/num_banks_ver_dir;
@@ -116,6 +117,9 @@ UCA::UCA(const DynamicParameter & dyn_p)
 			  _log2(dp.num_r_subarray * dp.Ndbl), _log2(dp.num_c_subarray * dp.Ndwl), g_ip->burst_depth*g_ip->io_width, dp.Ndbl, dp.Ndwl, Data_path, dp);
 	  area.h = membus_RAS->area.h;
 	  area.w = membus_RAS->area.w;
+
+	  delay_hor_center_stripe = membus_RAS->center_stripe->delay;
+	  delay_hor_bank_bus = membus_RAS->bank_bus->delay;
 
 	  if (g_ip->print_detail_debug)
 	  {
